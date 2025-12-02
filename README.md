@@ -1,50 +1,143 @@
-# Welcome to your Expo app 👋
+# Nigerian Heroes Quotes - React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A quote generator app featuring inspirational quotes from Nigerian heroes and respected figures. Built with React Native and Expo.
 
-## Get started
+## Tech Stack
 
-1. Install dependencies
+### Core Framework
+- **React Native** - Cross-platform mobile development
+- **Expo** - Development platform and tooling
+- **TypeScript** - Type safety
 
-   ```bash
-   npm install
-   ```
+### Features & Utilities
+- **React Native Animated API** - Quote transition animations
+- **Expo Share API** - Share quotes
+- **ScrollView** - Smooth scrolling
 
-2. Start the app
+### Styling
+- **Inline Styles** - React Native styling
+- **Dynamic Theming** - Background changes with each quote
 
-   ```bash
-   npx expo start
-   ```
+## Prerequisites
 
-In the output, you'll find options to open the app in a
+- **Node.js** (v16 or higher)
+- **npm** or **yarn**
+- **Expo CLI**
+- **iOS Simulator** (Mac only) or **Android Emulator**
+- **Expo Go app** (for physical devices)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Setup Instructions
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+1. **Clone the repository**
 ```bash
-npm run reset-project
+   git clone <repository-url>
+   cd expo
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. **Install dependencies**
+```bash
+   npm install
+```
 
-## Learn more
+3. **Start the development server**
+```bash
+   npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+4. **Run on specific platform**
+```bash
+   # iOS (Mac only)
+   npm run ios
+   
+   # Android
+   npm run android
+   
+   # Web
+   npm run web
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Features
 
-## Join the community
+### Quote Generation
+- Random quotes with no back-to-back repeats
+- 18+ quotes from Nigerian leaders and heroes
+- Prevents showing the same quote twice in a row
 
-Join our community of developers creating universal apps.
+### Categories
+- 9 categories: All, Freedom, Leadership, Courage, Wisdom, Action, Future, Hope, Service
+- Filter quotes by category
+- Highlighted active category
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Animations
+- Fade transitions between quotes
+- 5 rotating background colors
+- Fixed height quote box (no weird jumps)
+- Scrollable on smaller screens
+
+### Sharing
+- Share quotes via native share menu
+- Includes quote text and author
+
+## Nigerian Heroes Featured
+
+Quotes from:
+- Chinua Achebe
+- Wole Soyinka
+- Fela Kuti
+- Nnamdi Azikiwe
+- Obafemi Awolowo
+- Funmilayo Ransome-Kuti
+- Gani Fawehinmi
+- Dora Akunyili
+- Ken Saro-Wiwa
+- Herbert Macaulay
+- And more
+
+## How It Works
+
+### No Repeat Logic
+```typescript
+do {
+  const randomIndex = Math.floor(Math.random() * filteredQuotes.length);
+  newQuote = filteredQuotes[randomIndex];
+} while (newQuote.text === lastQuoteText);
+```
+Keeps generating random quotes until it finds one different from the last.
+
+### Background Colors
+5 colors that rotate randomly:
+- `#1a1a2e` - Deep Navy
+- `#2d1b69` - Royal Purple
+- `#1e3a5f` - Ocean Blue
+- `#1a4d2e` - Forest Green
+- `#4a1a3d` - Deep Magenta
+
+### Animations
+- 200ms fade out
+- 400ms fade in
+- Uses native driver for performance
+
+## Scripts
+
+- `npm start` - Start Expo dev server
+- `npm run android` - Run on Android
+- `npm run ios` - Run on iOS (Mac only)
+- `npm run web` - Run in browser
+
+## Project Structure
+```
+app/
+  index.tsx         # Main component
+assets/             # Images/fonts
+node_modules/       # Dependencies
+package.json        # Config
+```
+
+## Support
+
+Open an issue if you run into problems.
+
+---
+
+**Version:** 1.0.0  
+**Last Updated:** December 2025
